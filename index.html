@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0F0F0F">
+  <meta name="description" content="TubeHub - Premium YouTube Video Player">
+  <title>TubeHub - YouTube Video Player</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF0000'%3E%3Cpath d='M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zM9 16V8l8 4-8 4z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" role="banner">
+    <div class="nav-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="logo" aria-label="TubeHub logo">
+        <i class="fab fa-youtube"></i>
+      </div>
+      <span class="site-name">TubeHub</span>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+      </button>
+      <button class="icon-btn search-trigger" id="searchTrigger" aria-label="Open search">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== SIDE DRAWER ==================== -->
+  <div class="drawer-overlay" id="drawerOverlay" role="presentation" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" role="navigation" aria-label="Main navigation" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-logo">
+        <i class="fab fa-youtube"></i>
+        <span>TubeHub</span>
+      </div>
+      <button class="icon-btn close-drawer" id="closeDrawer" aria-label="Close menu">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#" class="drawer-item active" data-section="home" tabindex="0">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+      </a>
+      <a href="#" class="drawer-item" data-section="history" tabindex="0">
+        <i class="fas fa-history"></i>
+        <span>History</span>
+      </a>
+      <a href="#" class="drawer-item" data-section="favorites" tabindex="0">
+        <i class="fas fa-heart"></i>
+        <span>Favorites</span>
+      </a>
+      <a href="#" class="drawer-item" data-section="watchlater" tabindex="0">
+        <i class="fas fa-clock"></i>
+        <span>Watch Later</span>
+      </a>
+    </nav>
+    <div class="drawer-footer">
+      <span>TubeHub v1.0</span>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main id="mainContent" role="main">
+
+    <!-- ================== HERO SECTION ================== -->
+    <section id="heroSection" class="section hero-section">
+      <div class="hero-content">
+        <div class="hero-icon">
+          <i class="fab fa-youtube"></i>
+        </div>
+        <h1 class="hero-title">Watch Any YouTube Video</h1>
+        <p class="hero-subtitle">Paste a URL and enjoy the premium experience</p>
+        <div class="hero-input-group">
+          <div class="input-wrapper">
+            <i class="fas fa-link input-icon"></i>
+            <input
+              type="url"
+              id="videoUrlInput"
+              class="hero-input"
+              placeholder="Paste YouTube Video URL"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              aria-label="YouTube video URL"
+            >
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="watchBtn" aria-label="Watch video">
+              <i class="fas fa-play"></i>
+              <span>Watch Video</span>
+            </button>
+            <button class="btn btn-secondary" id="clearBtn" aria-label="Clear input">
+              <i class="fas fa-times"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+        <p class="hero-hint">
+          <i class="fas fa-info-circle"></i>
+          Supports youtube.com, youtu.be, and m.youtube.com links
+        </p>
+      </div>
+    </section>
+
+    <!-- ================== PLAYER SECTION ================== -->
+    <section id="playerSection" class="section player-section hidden" aria-hidden="true">
+      <div class="player-container">
+        <div class="player-wrapper" id="playerWrapper">
+          <div id="player"></div>
+          <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner-ring"></div>
+            <p>Loading video...</p>
+          </div>
+        </div>
+
+        <div class="video-info-card" id="videoInfoCard">
+          <div class="video-thumb-wrapper">
+            <img id="videoThumbnail" class="video-thumb" alt="Video thumbnail" loading="lazy">
+          </div>
+          <div class="video-details">
+            <h2 id="videoTitle" class="video-title">Video Title</h2>
+            <div class="video-meta">
+              <span id="channelName" class="channel-name">
+                <i class="fas fa-user"></i> Channel
+              </span>
+              <span id="publishedDate" class="publish-date">
+                <i class="fas fa-calendar"></i> Date
+              </span>
+            </div>
+            <div class="video-link-wrapper">
+              <i class="fas fa-external-link-alt"></i>
+              <span id="videoLink" class="video-link-text">youtube.com/watch?v=</span>
+            </div>
+          </div>
+          <div class="video-actions">
+            <button class="action-btn" id="copyLinkBtn" aria-label="Copy video link" title="Copy Link">
+              <i class="fas fa-link"></i>
+              <span>Copy</span>
+            </button>
+            <button class="action-btn" id="shareBtn" aria-label="Share video" title="Share">
+              <i class="fas fa-share-alt"></i>
+              <span>Share</span>
+            </button>
+            <button class="action-btn" id="favoriteBtn" aria-label="Toggle favorite" title="Favorite">
+              <i class="fas fa-heart"></i>
+              <span>Favorite</span>
+            </button>
+            <button class="action-btn" id="watchLaterBtn" aria-label="Watch later" title="Watch Later">
+              <i class="fas fa-clock"></i>
+              <span>Later</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary back-btn" id="backToHomeBtn" aria-label="Back to home">
+        <i class="fas fa-arrow-left"></i>
+        <span>Back</span>
+      </button>
+    </section>
+
+    <!-- ================== HISTORY SECTION ================== -->
+    <section id="historySection" class="section history-section hidden" aria-hidden="true">
+      <div class="section-header">
+        <div class="section-header-left">
+          <i class="fas fa-history section-icon"></i>
+          <h2>Watch History</h2>
+        </div>
+        <button class="btn btn-danger-outline" id="clearHistoryBtn" aria-label="Clear all history">
+          <i class="fas fa-trash"></i>
+          <span>Clear All</span>
+        </button>
+      </div>
+      <div class="section-empty" id="historyEmpty">
+        <i class="fas fa-history"></i>
+        <p>No watch history yet</p>
+      </div>
+      <div class="video-grid" id="historyList"></div>
+    </section>
+
+    <!-- ================== FAVORITES SECTION ================== -->
+    <section id="favoritesSection" class="section favorites-section hidden" aria-hidden="true">
+      <div class="section-header">
+        <div class="section-header-left">
+          <i class="fas fa-heart section-icon"></i>
+          <h2>Favorites</h2>
+        </div>
+      </div>
+      <div class="section-empty" id="favoritesEmpty">
+        <i class="fas fa-heart"></i>
+        <p>No favorites yet</p>
+      </div>
+      <div class="video-grid" id="favoritesList"></div>
+    </section>
+
+    <!-- ================== WATCH LATER SECTION ================== -->
+    <section id="watchlaterSection" class="section watchlater-section hidden" aria-hidden="true">
+      <div class="section-header">
+        <div class="section-header-left">
+          <i class="fas fa-clock section-icon"></i>
+          <h2>Watch Later</h2>
+        </div>
+      </div>
+      <div class="section-empty" id="watchlaterEmpty">
+        <i class="fas fa-clock"></i>
+        <p>No videos saved for later</p>
+      </div>
+      <div class="video-grid" id="watchlaterList"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SEARCH OVERLAY ==================== -->
+  <div class="search-overlay hidden" id="searchOverlay" role="dialog" aria-label="Search videos" aria-hidden="true">
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <i class="fas fa-search search-overlay-icon"></i>
+        <input
+          type="url"
+          id="searchInput"
+          class="search-input"
+          placeholder="Paste YouTube URL..."
+          autocomplete="off"
+          autocorrect="off"
+          spellcheck="false"
+          aria-label="Search YouTube URL"
+        >
+      </div>
+      <div class="search-actions">
+        <button class="btn btn-primary" id="searchWatchBtn">
+          <i class="fas fa-play"></i> Watch
+        </button>
+        <button class="btn btn-secondary" id="searchCloseBtn">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
